@@ -11,7 +11,7 @@
 ---
 
 ## 🌐 Live Deployed Application Links
-
+https://officemate-eight.vercel.app/
 | Portal / Service | Port | Access Link | Status | Description |
 | :--- | :---: | :---: | :---: | :--- |
 | **Streamlit Virtual Workplace** | **8501** | **[http://localhost:8501](http://localhost:8501)** | 🟢 **ACTIVE** | Full 17-page interactive virtual headquarters & AI Assistant |
