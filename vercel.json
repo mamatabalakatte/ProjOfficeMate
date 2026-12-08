@@ -1,6 +1,7 @@
 {
-  "name": "officemate",
   "version": 2,
+  "framework": null,
+  "outputDirectory": "public",
   "public": true,
   "cleanUrls": true
 }

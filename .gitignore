@@ -27,3 +27,6 @@ ProjectOfficeMate.zip
 .vscode/
 *.swp
 *.swo
+.vercel
+.keras/
+.cache/

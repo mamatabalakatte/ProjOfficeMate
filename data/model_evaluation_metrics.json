@@ -38,16 +38,45 @@
       ]
     },
     "BiLSTM_DeepLearning": {
-      "name": "Bidirectional LSTM (Deep Learning Neural Network)",
-      "accuracy": 0.9216,
-      "precision_macro": 0.9349,
-      "precision_weighted": 0.9254,
-      "recall_macro": 0.9102,
-      "recall_weighted": 0.9216,
-      "f1_macro": 0.9197,
-      "f1_weighted": 0.9213,
-      "intent_accuracy": 0.8235,
-      "ticket_routing_accuracy": 0.9216,
+      "name": "Bidirectional LSTM (PyTorch Neural Network)",
+      "accuracy": 0.8627,
+      "precision_macro": 0.8702,
+      "precision_weighted": 0.8934,
+      "recall_macro": 0.8781,
+      "recall_weighted": 0.8627,
+      "f1_macro": 0.8556,
+      "f1_weighted": 0.8609,
+      "intent_accuracy": 0.8627,
+      "ticket_routing_accuracy": 0.8627,
+      "confusion_matrix": [
+        [
+          19,
+          0,
+          1
+        ],
+        [
+          2,
+          13,
+          4
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "Keras_BiLSTM_DeepLearning": {
+      "name": "Bidirectional LSTM (TensorFlow/Keras)",
+      "accuracy": 0.9804,
+      "precision_macro": 0.9833,
+      "precision_weighted": 0.9814,
+      "recall_macro": 0.9833,
+      "recall_weighted": 0.9804,
+      "f1_macro": 0.9829,
+      "f1_weighted": 0.9804,
+      "intent_accuracy": 0.9608,
+      "ticket_routing_accuracy": 0.9804,
       "confusion_matrix": [
         [
           19,
@@ -55,14 +84,14 @@
           0
         ],
         [
-          1,
-          18,
+          0,
+          19,
           0
         ],
         [
-          1,
-          1,
-          10
+          0,
+          0,
+          12
         ]
       ]
     }

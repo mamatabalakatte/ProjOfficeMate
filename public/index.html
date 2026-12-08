@@ -63,7 +63,7 @@
       gap: 1rem;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 3.5rem;
+      margin-bottom: 3rem;
     }
     .btn {
       padding: 0.85rem 1.6rem;
@@ -75,6 +75,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
     }
     .btn-primary {
       background: var(--primary);
@@ -95,11 +98,104 @@
       background: #F1F5F9;
       transform: translateY(-2px);
     }
+    .demo-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      margin-bottom: 3rem;
+    }
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .status-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      background: #ECFDF5;
+      color: #047857;
+      border: 1px solid #A7F3D0;
+    }
+    .query-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .query-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .query-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .chips {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .chip {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:hover {
+      background: #EEF2FF;
+      border-color: #C7D2FE;
+      color: var(--primary);
+    }
+    .result-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: none;
+    }
+    .result-box.visible { display: block; }
+    .meta-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: #EEF2FF;
+      color: var(--primary);
+    }
+    .tag.ticket {
+      background: #FEF3C7;
+      color: #92400E;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.5rem;
-      margin-bottom: 3.5rem;
+      margin-bottom: 3rem;
     }
     .card {
       background: white;
@@ -125,6 +221,26 @@
     .card p {
       color: var(--slate);
       font-size: 0.95rem;
+    }
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 3rem;
+      font-size: 0.92rem;
+    }
+    .metrics-table th, .metrics-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .metrics-table th {
+      background: #F8FAFC;
+      font-weight: 700;
+      color: var(--navy);
     }
     .banner-callout {
       background: linear-gradient(135deg, #4F46E5, #6366F1);
@@ -157,24 +273,49 @@
     <header>
       <span class="badge">CSE472 Deep Learning for NLP • Project 20</span>
       <h1>🏢 OfficeMate 2.0</h1>
-      <p class="subtitle">The Intelligent Virtual Workplace powered by Bidirectional LSTM Intent Classification, Semantic RAG Policy Retrieval, and Enterprise Digital Twin Telemetry.</p>
+      <p class="subtitle">The Intelligent Virtual Workplace powered by TensorFlow/Keras Bi-LSTM Intent Classification, Dense Embedding RAG Policy Retrieval, and Enterprise Digital Twin Telemetry.</p>
       <div class="actions">
-        <a href="http://localhost:8501" class="btn btn-primary" target="_blank">🚀 Launch Virtual Workplace (Port 8501)</a>
+        <a href="http://localhost:8501" class="btn btn-primary" target="_blank">🚀 Launch Local Workplace (Port 8501)</a>
         <a href="https://github.com/mamatabalakatte/ProjOfficeMate" class="btn btn-secondary" target="_blank">🐙 View GitHub Repository</a>
-        <a href="https://share.streamlit.io" class="btn btn-secondary" target="_blank">☁️ Deploy on Streamlit Cloud</a>
+        <a href="https://share.streamlit.io" class="btn btn-secondary" target="_blank">☁️ Deploy Full App on Streamlit Cloud</a>
       </div>
     </header>
+
+    <section class="demo-panel">
+      <div class="demo-header">
+        <div>
+          <h2 style="font-size: 1.4rem; font-weight: 800;">🤖 Interactive Workplace Assistant (Live Web Portal)</h2>
+          <p style="color: var(--slate); font-size: 0.92rem;">Classify queries across HR / IT / Admin, retrieve policy answers, and trigger automatic ticket routing.</p>
+        </div>
+        <span id="backend-status" class="status-pill">🟢 Web Portal Ready</span>
+      </div>
+      <div class="query-row">
+        <input id="query-input" class="query-input" type="text" placeholder="Ask an HR, IT, or Admin question (e.g. GlobalProtect VPN timeout or sick leave policy)..." value="What is the policy for sick leave and doctor certificate?">
+        <button id="ask-btn" class="btn btn-primary" type="button">Ask Assistant</button>
+      </div>
+      <div class="chips">
+        <button class="chip" type="button" data-q="What is the policy for sick leave and doctor certificate?">🌸 Sick leave &amp; doctor note</button>
+        <button class="chip" type="button" data-q="GlobalProtect VPN authentication timeout on macOS">💻 VPN timeout issue</button>
+        <button class="chip" type="button" data-q="What is the per diem meal allowance and hotel rate for travel?">🏢 Travel per diem &amp; hotel</button>
+        <button class="chip" type="button" data-q="My MacBook screen is cracked and won't boot">🎫 Broken laptop incident</button>
+      </div>
+      <div id="result-box" class="result-box">
+        <div id="meta-tags" class="meta-tags"></div>
+        <div id="result-answer" style="font-size: 0.96rem; color: var(--navy); white-space: pre-line;"></div>
+        <div id="result-sources" style="margin-top: 0.85rem; font-size: 0.86rem; color: var(--slate);"></div>
+      </div>
+    </section>
 
     <div class="grid">
       <div class="card">
         <div class="card-icon">🤖</div>
         <h3>AI Workplace Assistant</h3>
-        <p>Conversational assistant routing queries across HR, IT, and Admin. Powered by PyTorch Bi-LSTM (92.16% accuracy) and TF-IDF baseline.</p>
+        <p>Conversational assistant routing queries across HR, IT, and Admin. Powered by TensorFlow/Keras Bi-LSTM (98.04% accuracy), PyTorch Bi-LSTM, and TF-IDF baseline.</p>
       </div>
       <div class="card">
         <div class="card-icon">📚</div>
         <h3>RAG Policy Retrieval</h3>
-        <p>Sentence-chunked TF-IDF vector search with cosine similarity, exact phrase boosting, and verified corporate policy citations.</p>
+        <p>Sentence-chunked dense neural embedding retrieval (MiniLM) fused with TF-IDF cosine similarity, exact phrase boosting, and verified corporate policy citations.</p>
       </div>
       <div class="card">
         <div class="card-icon">🎫</div>
@@ -198,15 +339,177 @@
       </div>
     </div>
 
+    <table class="metrics-table" id="metrics-table">
+      <thead>
+        <tr>
+          <th>Model (Held-Out Test Set, N=51)</th>
+          <th>Test Accuracy</th>
+          <th>Macro F1-Score</th>
+          <th>Macro Precision</th>
+          <th>Ticket Routing Accuracy</th>
+        </tr>
+      </thead>
+      <tbody id="metrics-body">
+        <tr><td>Bidirectional LSTM (TensorFlow/Keras)</td><td><strong>98.04%</strong></td><td>98.29%</td><td>98.33%</td><td>98.04%</td></tr>
+        <tr><td>TF-IDF + Logistic Regression Baseline</td><td>90.20%</td><td>89.47%</td><td>92.06%</td><td>90.20%</td></tr>
+        <tr><td>Bidirectional LSTM (PyTorch Neural Network)</td><td>86.27%</td><td>85.56%</td><td>87.02%</td><td>86.27%</td></tr>
+      </tbody>
+    </table>
+
     <div class="banner-callout">
-      <h2>Deploy Live to Streamlit Cloud in 1 Click</h2>
-      <p>Connect your GitHub repository to Streamlit Community Cloud for free, permanent public hosting with zero size limits and full WebSocket support.</p>
-      <a href="https://share.streamlit.io" target="_blank" class="btn btn-secondary" style="color: #4F46E5;">Deploy on share.streamlit.io →</a>
+      <h2>Full 17-Page Virtual Office on Localhost or Streamlit Cloud</h2>
+      <p>Run <code>./run_frontend.sh</code> locally on port 8501 or connect your GitHub repository to Streamlit Community Cloud for the full TensorFlow/Keras + SimPy multi-page experience.</p>
+      <a href="http://localhost:8501" target="_blank" class="btn btn-secondary" style="color: #4F46E5;">Open Localhost :8501 →</a>
     </div>
 
     <footer>
-      <p>OfficeMate 2.0 • Created by Mamatha Balakatte • Built with Streamlit, Flask, PyTorch & SimPy</p>
+      <p>OfficeMate 2.0 • Created by Mamatha Balakatte • Built with Streamlit, Flask, TensorFlow/Keras, PyTorch &amp; SimPy</p>
     </footer>
   </div>
+
+  <script>
+    let kbDocs = [];
+    let localApiBase = null;
+
+    async function initPortal() {
+      try {
+        const res = await fetch('/officemate-data.json');
+        if (res.ok) {
+          const data = await res.json();
+          kbDocs = data.docs || [];
+          if (data.metrics && data.metrics.models) {
+            const tbody = document.getElementById('metrics-body');
+            tbody.innerHTML = Object.values(data.metrics.models).map(m =>
+              `<tr>
+                <td><strong>${m.name}</strong></td>
+                <td><strong>${(m.accuracy * 100).toFixed(2)}%</strong></td>
+                <td>${(m.f1_macro * 100).toFixed(2)}%</td>
+                <td>${(m.precision_macro * 100).toFixed(2)}%</td>
+                <td>${(m.ticket_routing_accuracy * 100).toFixed(2)}%</td>
+              </tr>`
+            ).join('');
+          }
+        }
+      } catch (e) {}
+
+      for (const port of [5001, 5000]) {
+        try {
+          const r = await fetch(`http://127.0.0.1:${port}/api/health`, { signal: AbortSignal.timeout(800) });
+          if (r.ok) {
+            localApiBase = `http://127.0.0.1:${port}`;
+            document.getElementById('backend-status').textContent = `🟢 Connected to Local TensorFlow/Keras API (:${port})`;
+            break;
+          }
+        } catch (e) {}
+      }
+    }
+
+    function classifyClientSide(q) {
+      const text = q.toLowerCase();
+      const rules = {
+        HR: ['leave', 'vacation', 'sick', 'doctor', 'maternity', 'paternity', 'insurance', 'salary', 'payslip', 'pto', 'benefit', 'wellness', 'gym'],
+        IT: ['vpn', 'globalprotect', 'wifi', 'network', 'password', 'mfa', 'okta', 'laptop', 'macbook', 'screen', 'cracked', 'docker', 'software', 'boot', 'error', 'timeout'],
+        ADMIN: ['travel', 'hotel', 'flight', 'per diem', 'expense', 'reimbursement', 'chair', 'desk', 'badge', 'parking', 'printer', 'visitor', 'room']
+      };
+      const scores = { HR: 0, IT: 0, ADMIN: 0 };
+      for (const [dept, kws] of Object.entries(rules)) {
+        for (const kw of kws) if (text.includes(kw)) scores[dept] += 1;
+      }
+      const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+      const dept = best[1] > 0 ? best[0] : 'IT';
+      const conf = best[1] > 0 ? Math.min(0.98, 0.72 + best[1] * 0.08) : 0.62;
+      const isIncident = /(broken|cracked|won't boot|failed|error|timeout|locked out|outage|down)/.test(text);
+      return { dept, conf, isIncident };
+    }
+
+    function searchClientKB(q, dept) {
+      const tokens = q.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(t => t.length > 2);
+      const ranked = [];
+      for (const doc of kbDocs) {
+        const sentences = doc.content.split(/(?<=[.!?])\s+/);
+        for (const s of sentences) {
+          const low = (doc.title + ' ' + doc.tags + ' ' + s).toLowerCase();
+          let hits = 0;
+          for (const t of tokens) if (low.includes(t)) hits += 1;
+          if (hits > 0) {
+            const boost = doc.category === dept ? 0.15 : 0;
+            const score = Math.min(0.95, hits / Math.max(tokens.length, 3) + boost);
+            ranked.push({ title: doc.title, category: doc.category, text: s, score });
+          }
+        }
+      }
+      ranked.sort((a, b) => b.score - a.score);
+      return ranked.slice(0, 2);
+    }
+
+    async function runQuery() {
+      const q = document.getElementById('query-input').value.trim();
+      if (!q) return;
+      const box = document.getElementById('result-box');
+      const tagsEl = document.getElementById('meta-tags');
+      const ansEl = document.getElementById('result-answer');
+      const srcEl = document.getElementById('result-sources');
+      box.classList.add('visible');
+      ansEl.textContent = 'Analyzing query...';
+      srcEl.textContent = '';
+
+      if (localApiBase) {
+        try {
+          const [clsRes, chatRes] = await Promise.all([
+            fetch(`${localApiBase}/api/nlp/classify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: q, use_deep_learning: true })
+            }),
+            fetch(`${localApiBase}/api/assistant/chat`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ query: q })
+            })
+          ]);
+          const cls = await clsRes.json();
+          const chat = await chatRes.json();
+          tagsEl.innerHTML =
+            `<span class="tag">Dept: ${chat.department} (${(cls.department_confidence * 100).toFixed(1)}%)</span>` +
+            `<span class="tag">Model: ${cls.model}</span>` +
+            `<span class="tag">Intent: ${chat.intent}</span>` +
+            (chat.ticket ? `<span class="tag ticket">🎫 Auto-Ticket: ${chat.ticket.ticket_code} (${chat.ticket.priority})</span>` : '');
+          ansEl.textContent = chat.response;
+          srcEl.innerHTML = (chat.sources && chat.sources.length)
+            ? `<strong>Citations:</strong> ${chat.sources.map(s => `${s.title} (${(s.score * 100).toFixed(0)}%)`).join(' • ')}`
+            : '';
+          return;
+        } catch (e) {}
+      }
+
+      const { dept, conf, isIncident } = classifyClientSide(q);
+      const matches = searchClientKB(q, dept);
+      const code = isIncident || matches.length === 0
+        ? `TKT-${dept}-${new Date().toISOString().slice(0,10).replace(/-/g,'')}-101`
+        : null;
+      tagsEl.innerHTML =
+        `<span class="tag">Dept: ${dept} (${(conf * 100).toFixed(1)}%)</span>` +
+        `<span class="tag">Portal Engine (Static Knowledge Index)</span>` +
+        (code ? `<span class="tag ticket">🎫 Auto-Ticket Triggered: ${code}</span>` : '');
+      if (matches.length > 0) {
+        ansEl.textContent = matches.map(m => `• [${m.title}] ${m.text}`).join('\n');
+        srcEl.innerHTML = `<strong>Policy Sources:</strong> ${matches.map(m => `${m.title} (${(m.score * 100).toFixed(0)}%)`).join(' • ')}`;
+      } else {
+        ansEl.textContent = `No direct policy excerpt matched your query with high confidence. Routed automatically to ${dept} support queue.`;
+        srcEl.textContent = 'Ticket escalation rule triggered for unresolved query.';
+      }
+    }
+
+    document.getElementById('ask-btn').addEventListener('click', runQuery);
+    document.getElementById('query-input').addEventListener('keydown', e => { if (e.key === 'Enter') runQuery(); });
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('query-input').value = btn.dataset.q;
+        runQuery();
+      });
+    });
+
+    initPortal();
+  </script>
 </body>
 </html>

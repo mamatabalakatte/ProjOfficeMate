@@ -23,7 +23,7 @@ st.markdown("""
     </p>
   </div>
   <div>
-    <span class="om-badge badge-it">Hybrid Cosine Semantic Retrieval</span>
+    <span class="om-badge badge-it">Dense Embedding + Hybrid Cosine Retrieval</span>
   </div>
 </div>
 """, unsafe_allow_html=True)

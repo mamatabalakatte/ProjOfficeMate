@@ -10,8 +10,9 @@ Orchestrates multi-agent triage:
 import os
 from typing import Dict, Any, Optional
 
-from nlp.semantic_search import SemanticSearchEngine
+from nlp.semantic_search import get_engine
 from nlp.bilstm_model import BiLSTMPipeline
+from nlp.keras_bilstm_model import KerasBiLSTMPipeline
 from nlp.tfidf_baseline import TfidfBaselineClassifier
 from agents.universal_brain import UniversalBrain
 from agents.ticket_agent import auto_create_ticket_from_query
@@ -30,13 +31,16 @@ else:
 class SupervisorAgent:
     """Orchestrates request handling: classification, knowledge search, ticket routing, and optional LLM fallback."""
 
-    def __init__(self, use_deep_learning: bool = True):
+    def __init__(self, use_deep_learning: bool = True, dl_backend: str = "keras"):
         self.use_deep_learning = use_deep_learning
         if self.use_deep_learning:
-            self.classifier = BiLSTMPipeline()
+            if dl_backend == "keras":
+                self.classifier = KerasBiLSTMPipeline()
+            else:
+                self.classifier = BiLSTMPipeline()
         else:
             self.classifier = TfidfBaselineClassifier()
-        self.search_engine = SemanticSearchEngine()
+        self.search_engine = get_engine()
         self.universal_brain = UniversalBrain()
 
     def process_query(
@@ -57,7 +61,7 @@ class SupervisorAgent:
         classification = self.classifier.predict(query)
         department = classification.get("department", "IT")
         intent = classification.get("intent", "general_inquiry")
-        confidence = float(classification.get("confidence", 0.0))
+        confidence = float(classification.get("department_confidence", classification.get("confidence", 0.0)))
 
         # 2. Knowledge-base search
         kb_results = self.search_engine.search(query, category=department, top_k=3)
@@ -117,15 +121,23 @@ class SupervisorAgent:
         }
 
 
+_SUPERVISOR_CACHE: Dict[tuple, SupervisorAgent] = {}
+
+
 def handle_chat_message(
     message: str,
     user_id: int = 1,
     conversation_id: Optional[str] = None,
     language: str = "en",
-    use_deep_learning: bool = True
+    use_deep_learning: bool = True,
+    dl_backend: str = "keras"
 ) -> Dict[str, Any]:
     """Unified wrapper used by the Flask API, Streamlit front-end, and audit scripts."""
-    agent = SupervisorAgent(use_deep_learning=use_deep_learning)
+    cache_key = (use_deep_learning, dl_backend)
+    agent = _SUPERVISOR_CACHE.get(cache_key)
+    if agent is None:
+        agent = SupervisorAgent(use_deep_learning=use_deep_learning, dl_backend=dl_backend)
+        _SUPERVISOR_CACHE[cache_key] = agent
     return agent.process_query(
         query=message,
         user_id=user_id,

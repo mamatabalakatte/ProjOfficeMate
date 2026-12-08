@@ -1,0 +1,173 @@
+{
+  "docs": [
+    {
+      "id": 1,
+      "title": "Annual & Sick Leave Policy 2026",
+      "category": "HR",
+      "content": "OfficeMate employees are entitled to 20 paid vacation days, 10 casual leave days, and 12 sick leave days annually. Sick leave extending beyond 3 consecutive calendar days requires a certified medical practitioner note submitted via the HR portal. Vacation requests exceeding 5 consecutive working days must be submitted at least 2 weeks in advance for manager approval. Unused vacation days up to 8 days can be carried over to the following financial year before March 31st. Employees can view real-time leave balances and submit time-off requests directly in Page 3: HR Department or Page 6: Employee Workspace.",
+      "tags": "leave, vacation, sick leave, pto, holidays, absence, carryover, time off, doctor note, balance"
+    },
+    {
+      "id": 2,
+      "title": "Health Insurance & Wellness Benefits",
+      "category": "HR",
+      "content": "Comprehensive medical insurance covers employees and immediate dependents (spouse and up to two children) up to ,000 per policy year. Cashless hospitalization e-cards can be downloaded from the HR portal for use at network hospitals. Outpatient consultations, prescription drugs, dental checkups, and vision optical glasses are reimbursed up to  annually upon receipt upload. The employee wellness program includes an annual  gym or fitness membership reimbursement. Mental health counseling and therapy support are available 24/7 with 6 free sessions per year.",
+      "tags": "insurance, health, medical, wellness, gym, dental, vision, prescription, cashless, hospital, mental health, claims"
+    },
+    {
+      "id": 3,
+      "title": "IT Security, VPN & Network Access Guide",
+      "category": "IT",
+      "content": "All remote connections to internal production clusters require the GlobalProtect VPN client with Multi-Factor Authentication. The corporate VPN gateway address is vpn.officemate.internal on port 443. If VPN fails with \"Authentication Failure\" or \"Timeout error\", verify your internet connection, confirm that port 443 is not blocked, and re-sync your MFA token via the Self-Service Security Portal. For office WiFi, connect to \"OfficeMate-Secure\" using your Active Directory domain username and password with WPA2-Enterprise PEAP. Never share your private SSH keys or corporate credentials. Laptops must run full disk encryption (FileVault / BitLocker) at all times.",
+      "tags": "vpn, network, mfa, security, password, wifi, globalprotect, credentials, timeout, port 443, encryption, connection"
+    },
+    {
+      "id": 10,
+      "title": "Meeting Room Etiquette & Clean Desk Policy",
+      "category": "ADMIN",
+      "content": "Conference rooms must be vacated 5 minutes prior to the end of the booked reservation to allow transition time for the next meeting. Whiteboards must be erased and disposable coffee cups cleaned. Clean desk protocol requires all confidential paper documents to be locked in desk pedestals at the end of the day. Room bookings can be scheduled directly in Page 9: Meeting Room Booking with automated conflict detection.",
+      "tags": "meeting rooms, etiquette, clean desk, booking, whiteboard, conference, security, room, cleanup"
+    },
+    {
+      "id": 9,
+      "title": "Multi-Factor Authentication & Zero-Trust IT Standard",
+      "category": "IT",
+      "content": "All employees must enroll their corporate mobile devices in Multi-Factor Authentication (Okta Verify, Google Authenticator, or hardware YubiKey). If your Okta MFA push notification is not coming on your phone, check that your device has active internet, verify notification permissions in phone settings, and ensure your phone's clock is set to \"Set Time Automatically\" (time-drift causes push timeouts). If locked out of your corporate Active Directory or email account due to password expiration or failed logins, use the Self-Service Password Reset portal at auth.officemate.internal/unlock or visit IT Helpdesk on Floor 2. Passwords require a minimum of 14 characters, change every 90 days, and must not reuse previous passwords.",
+      "tags": "mfa, okta, push notification, active directory, locked out, password, authenticator, yubikey, login, account, security, phone"
+    },
+    {
+      "id": 6,
+      "title": "Office Facilities, Passes & Ergonomics",
+      "category": "ADMIN",
+      "content": "Employees are eligible for one ergonomic desk setup (lumbar support chair, dual monitor arm, ergonomic mouse and keyboard) upon joining or desk relocation. Replacement RFID office access badges incur a  fee if lost; report lost badges immediately to Reception Lobby on Floor 1 for temporary badge issuance and RFID deactivation. Temporary visitor and guest parking passes must be registered at least 24 hours prior via the Admin Desk. Electric vehicle (EV) charging stations on Basement Level B2 are complimentary for all employees. Facilities requests for desk adjustments, HVAC temperature, or office supplies can be filed via Page 5: Admin Department.",
+      "tags": "ergonomics, chair, desk, visitor, badge, parking, facilities, cafeteria, access, rfid, pass, hvac, supplies, station"
+    },
+    {
+      "id": 8,
+      "title": "Parental & Maternity Leave Policy",
+      "category": "HR",
+      "content": "OfficeMate offers 26 weeks of fully paid maternity leave for primary caregivers and 6 weeks of fully paid parental leave for secondary caregivers. Leave can commence up to 4 weeks prior to the expected delivery date and can be extended with unpaid sabbatical upon manager agreement. Group medical insurance automatically covers delivery hospitalization up to ,000 and newborn child care from day one.",
+      "tags": "maternity, paternity, parental, leave, baby, adoption, birth, caregiver, family, delivery"
+    },
+    {
+      "id": 7,
+      "title": "Remote & Hybrid Work Protocol 2026",
+      "category": "HR",
+      "content": "Employees are eligible for up to 3 remote work days per week upon manager approval. Core collaboration hours across all teams are 10:00 AM to 4:00 PM local time. Remote employees are provided a one-time  home office equipment stipend and a monthly  high-speed broadband subsidy reimbursable via payroll. Employees working remotely must remain reachable via Slack and ensure attendance at mandatory sprint ceremonies.",
+      "tags": "remote, work from home, hybrid, wfh, hours, stipend, broadband, internet, allowance, policy"
+    },
+    {
+      "id": 4,
+      "title": "Software Installation & Development Tooling",
+      "category": "IT",
+      "content": "Approved developer IDEs include Visual Studio Code, PyCharm Professional, and IntelliJ IDEA. Enterprise Docker Desktop licenses are provisioned automatically through the IT enterprise portal. To request cloud access to AWS or GCP consoles, submit an IT service request with department manager approval. For laptop hardware issues, broken screens, battery replacements, or loaner MacBooks, visit the IT Command Center on Floor 2 between 9:00 AM and 5:00 PM on weekdays or raise an IT support ticket.",
+      "tags": "software, ide, docker, pycharm, vscode, laptop, hardware, macbook, monitor, screen, license, aws, gcp, tool, git"
+    },
+    {
+      "id": 5,
+      "title": "Travel & Expense Reimbursement Policy",
+      "category": "ADMIN",
+      "content": "Domestic business travel per diem allowance is  per day for meals and incidental expenses ( for international travel). Hotel accommodations must be booked through the corporate travel partner up to  per night in Tier-1 cities ( in Tier-2). Airport taxi, rideshare (Uber/Lyft), and rental car expenses are fully reimbursable with receipt proof. To submit hotel, flight, and taxi receipts for reimbursement, navigate to Page 5: Admin Department or the Finance portal, upload itemized receipts within 30 days of trip completion, and funds will be deposited on the next bi-weekly payroll cycle. All claims exceeding  require an itemized digital receipt showing business purpose and attendees.",
+      "tags": "expense, travel, reimbursement, per diem, receipts, hotel, flight, taxi, cab, uber, lyft, finance, claim, airport, meals"
+    }
+  ],
+  "metrics": {
+    "dataset_summary": {
+      "test_sample_count": 51,
+      "classes": [
+        "HR",
+        "IT",
+        "ADMIN"
+      ]
+    },
+    "models": {
+      "TF_IDF_Baseline": {
+        "name": "TF-IDF + Logistic Regression Baseline",
+        "accuracy": 0.902,
+        "precision_macro": 0.9206,
+        "precision_weighted": 0.9094,
+        "recall_macro": 0.8825,
+        "recall_weighted": 0.902,
+        "f1_macro": 0.8947,
+        "f1_weighted": 0.9004,
+        "intent_accuracy": 0.9216,
+        "ticket_routing_accuracy": 0.902,
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            0
+          ],
+          [
+            1,
+            18,
+            0
+          ],
+          [
+            1,
+            2,
+            9
+          ]
+        ]
+      },
+      "BiLSTM_DeepLearning": {
+        "name": "Bidirectional LSTM (PyTorch Neural Network)",
+        "accuracy": 0.8627,
+        "precision_macro": 0.8702,
+        "precision_weighted": 0.8934,
+        "recall_macro": 0.8781,
+        "recall_weighted": 0.8627,
+        "f1_macro": 0.8556,
+        "f1_weighted": 0.8609,
+        "intent_accuracy": 0.8627,
+        "ticket_routing_accuracy": 0.8627,
+        "confusion_matrix": [
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            2,
+            13,
+            4
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "Keras_BiLSTM_DeepLearning": {
+        "name": "Bidirectional LSTM (TensorFlow/Keras)",
+        "accuracy": 0.9804,
+        "precision_macro": 0.9833,
+        "precision_weighted": 0.9814,
+        "recall_macro": 0.9833,
+        "recall_weighted": 0.9804,
+        "f1_macro": 0.9829,
+        "f1_weighted": 0.9804,
+        "intent_accuracy": 0.9608,
+        "ticket_routing_accuracy": 0.9804,
+        "confusion_matrix": [
+          [
+            19,
+            1,
+            0
+          ],
+          [
+            0,
+            19,
+            0
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      }
+    }
+  }
+}

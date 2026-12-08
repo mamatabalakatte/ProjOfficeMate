@@ -16,6 +16,7 @@ from db.database import (
 )
 from agents.supervisor import handle_chat_message
 from nlp.bilstm_model import BiLSTMPipeline
+from nlp.keras_bilstm_model import KerasBiLSTMPipeline
 from nlp.tfidf_baseline import TfidfBaselineClassifier
 from nlp.semantic_search import search_knowledge_base
 from nlp.evaluator import get_latest_metrics
@@ -30,10 +31,17 @@ CORS(app)
 
 # Cached models
 _bilstm = None
+_keras_bilstm = None
 _tfidf = None
 
 def get_models():
-    global _bilstm, _tfidf
+    global _bilstm, _keras_bilstm, _tfidf
+    if _keras_bilstm is None:
+        _keras_bilstm = KerasBiLSTMPipeline()
+        try:
+            _keras_bilstm.load()
+        except Exception:
+            pass
     if _bilstm is None:
         _bilstm = BiLSTMPipeline()
         try:
@@ -46,7 +54,7 @@ def get_models():
             _tfidf.load()
         except Exception:
             pass
-    return _bilstm, _tfidf
+    return _keras_bilstm, _bilstm, _tfidf
 
 @app.route("/api/health", methods=["GET"])
 def health():
@@ -54,7 +62,7 @@ def health():
         "status": "online",
         "service": "OfficeMate 2.0 REST API",
         "version": "2.0.0",
-        "engine": "Bidirectional LSTM + Scikit-Learn + SimPy Digital Twin"
+        "engine": "TensorFlow/Keras & PyTorch Bi-LSTM + Dense Embeddings + Scikit-Learn + SimPy Digital Twin"
     })
 
 # --- NLP Classification Endpoints ---
@@ -64,11 +72,14 @@ def classify():
     data = request.get_json() or {}
     text = data.get("text", "").strip()
     use_bilstm = data.get("use_deep_learning", True)
+    backend = data.get("backend", "keras")
     if not text:
         return jsonify({"error": "text is required"}), 400
 
-    bilstm, tfidf = get_models()
-    if use_bilstm and bilstm.model:
+    keras_bilstm, bilstm, tfidf = get_models()
+    if use_bilstm and backend == "keras" and keras_bilstm.model:
+        res = keras_bilstm.predict(text)
+    elif use_bilstm and bilstm.model:
         res = bilstm.predict(text)
     else:
         res = tfidf.predict(text)
@@ -232,4 +243,9 @@ def announcements():
     return jsonify(get_active_announcements())
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    import socket
+    port = int(os.environ.get("PORT", 5000))
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        if s.connect_ex(("127.0.0.1", port)) == 0 and "PORT" not in os.environ:
+            port = 5001
+    app.run(host="127.0.0.1", port=port, debug=False)

@@ -8,9 +8,11 @@ from nlp.semantic_search import search_knowledge_base
 def test_semantic_search_retrieval_success():
     res = search_knowledge_base("What is the policy for sick leave and doctor certificate?")
     assert len(res["results"]) > 0
+    assert "Dense Embeddings" in res["retrieval_backend"]
     top = res["results"][0]
     assert "Annual & Sick Leave Policy" in top["title"]
     assert top["score"] > 0.15
+    assert top["dense_score"] > 0.40
 
 def test_semantic_search_unreliable_unknown_query():
     res = search_knowledge_base("Can I keep a pet komodo dragon inside my desk cubicle?")

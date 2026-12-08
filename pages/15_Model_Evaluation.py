@@ -11,6 +11,7 @@ import plotly.graph_objects as go
 from nlp.evaluator import get_latest_metrics, evaluate_models
 from simulation.explainable_ai import explain_prediction
 from nlp.bilstm_model import BiLSTMPipeline
+from nlp.keras_bilstm_model import KerasBiLSTMPipeline
 from nlp.tfidf_baseline import TfidfBaselineClassifier
 from frontend.components.illustrations import render_banner_picture
 
@@ -40,6 +41,7 @@ st.write("")
 metrics = get_latest_metrics()
 tf = metrics["models"]["TF_IDF_Baseline"]
 lstm = metrics["models"]["BiLSTM_DeepLearning"]
+keras_lstm = metrics["models"].get("Keras_BiLSTM_DeepLearning")
 classes = metrics["dataset_summary"]["classes"]
 
 # Model Comparison Metric Strip
@@ -106,7 +108,7 @@ comp_data = {
         f"{tf['intent_accuracy']:.2%}",
         f"{tf['ticket_routing_accuracy']:.2%}"
     ],
-    "Bidirectional LSTM Deep Learning Neural Network": [
+    "Bidirectional LSTM (PyTorch)": [
         f"{lstm['accuracy']:.2%}",
         f"{lstm['precision_macro']:.2%}",
         f"{lstm['precision_weighted']:.2%}",
@@ -118,6 +120,18 @@ comp_data = {
         f"{lstm['ticket_routing_accuracy']:.2%}"
     ]
 }
+if keras_lstm:
+    comp_data["Bidirectional LSTM (TensorFlow/Keras)"] = [
+        f"{keras_lstm['accuracy']:.2%}",
+        f"{keras_lstm['precision_macro']:.2%}",
+        f"{keras_lstm['precision_weighted']:.2%}",
+        f"{keras_lstm['recall_macro']:.2%}",
+        f"{keras_lstm['recall_weighted']:.2%}",
+        f"{keras_lstm['f1_macro']:.2%}",
+        f"{keras_lstm['f1_weighted']:.2%}",
+        f"{keras_lstm['intent_accuracy']:.2%}",
+        f"{keras_lstm['ticket_routing_accuracy']:.2%}"
+    ]
 st.table(comp_data)
 
 st.write("")
@@ -136,8 +150,8 @@ with col_cm1:
     st.plotly_chart(fig_cm_tf, use_container_width=True)
 
 with col_cm2:
-    st.subheader("🔲 Bi-LSTM Confusion Matrix")
-    cm_lstm = lstm["confusion_matrix"]
+    st.subheader("🔲 Bi-LSTM Confusion Matrix (TensorFlow/Keras)" if keras_lstm else "🔲 Bi-LSTM Confusion Matrix")
+    cm_lstm = keras_lstm["confusion_matrix"] if keras_lstm else lstm["confusion_matrix"]
     fig_cm_lstm = px.imshow(
         cm_lstm, x=classes, y=classes,
         text_auto=True,
@@ -159,11 +173,19 @@ with col_in:
         value="My GlobalProtect VPN keeps disconnecting every 10 minutes on WiFi",
         height=100
     )
-    model_sel = st.radio("Choose Model", ["Bidirectional LSTM", "TF-IDF Baseline"], horizontal=True)
+    model_sel = st.radio(
+        "Choose Model",
+        ["Bidirectional LSTM (TensorFlow/Keras)", "Bidirectional LSTM (PyTorch)", "TF-IDF Baseline"],
+        horizontal=True
+    )
 
 with col_out:
     if test_query:
-        if "LSTM" in model_sel:
+        if "TensorFlow/Keras" in model_sel:
+            pipe = KerasBiLSTMPipeline()
+            pipe.load()
+            out = pipe.predict(test_query)
+        elif "LSTM" in model_sel:
             pipe = BiLSTMPipeline()
             pipe.load()
             out = pipe.predict(test_query)

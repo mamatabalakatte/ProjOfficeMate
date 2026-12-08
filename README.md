@@ -3,9 +3,9 @@
 *Built for CSE472 Deep Learning for Natural Language Processing — Project 20: Intelligent Enterprise Assistant for Organizational Efficiency*
 
 [![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)](https://www.python.org/)
-[![Framework](https://img.shields.io/badge/framework-Streamlit%20%7C%20Flask%20%7C%20PyTorch-orange)](https://streamlit.io/)
-[![NLP Engine](https://img.shields.io/badge/NLP-Bi--LSTM%20%2B%20TF--IDF-success)](https://pytorch.org/)
-[![Test Suite](https://img.shields.io/badge/pytest-20%2F20%20passed%20(100%25)-brightgreen)](tests/)
+[![Framework](https://img.shields.io/badge/framework-Streamlit%20%7C%20Flask%20%7C%20TensorFlow%2FKeras%20%7C%20PyTorch-orange)](https://streamlit.io/)
+[![NLP Engine](https://img.shields.io/badge/NLP-Bi--LSTM%20%2B%20Dense%20Embeddings%20%2B%20TF--IDF-success)](https://www.tensorflow.org/)
+[![Test Suite](https://img.shields.io/badge/pytest-21%2F21%20passed%20(100%25)-brightgreen)](tests/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ---
@@ -43,12 +43,12 @@
                                            |                    |                     |
                   +------------------------+                    |                     +------------------------+
                   |                                             |                                              |
-+-----------------v------------------+        +-----------------v------------------+         +-----------------v------------------+
++------------------------------------+        +------------------------------------+         +------------------------------------+
 |      NLP Classification Engine     |        |   Semantic Search Engine (RAG)     |         |     Universal Workplace Brain      |
-|        (nlp/bilstm_model.py)       |        |     (nlp/semantic_search.py)       |         |    (agents/universal_brain.py)     |
+| (keras_bilstm_model / bilstm_model)|        |     (nlp/semantic_search.py)       |         |    (agents/universal_brain.py)     |
 +------------------------------------+        +------------------------------------+         +------------------------------------+
 | • Preprocessing & Tokenization     |        | • Sentence Chunking Indexer        |         | • Policy Formatting & Citations    |
-| • Bidirectional LSTM (PyTorch)     |        | • TF-IDF + Cosine Similarity       |         | • First-Aid Diagnostics            |
+| • Bidirectional LSTM (TF/Keras+PT) |        | • Dense Embeddings (MiniLM)+TF-IDF |         | • First-Aid Diagnostics            |
 | • TF-IDF Baseline (Scikit-Learn)   |        | • Broad Cross-Dept Fallback        |         | • Professional Email Drafting      |
 | • Department & Intent Prediction   |        | • Confidence Thresholding (>= 0.15)|         | • Tech, Coding & Math Knowledge    |
 +-----------------+------------------+        +-----------------+------------------+         +-----------------+------------------+
@@ -92,15 +92,15 @@
   - Split into **Train (80%)** and held-out **Test (20%)** partitions with stratified sampling.
 
 ### 🧠 Component 3: Intent & Department Classification
-- **Modules:** `nlp/bilstm_model.py`, `nlp/tfidf_baseline.py`, `nlp/preprocessor.py`
+- **Modules:** `nlp/keras_bilstm_model.py`, `nlp/bilstm_model.py`, `nlp/tfidf_baseline.py`, `nlp/preprocessor.py`
 - **Working Process:**
   1. **Preprocessing:** Contraction expansion (`don't` $\to$ `do not`), lowercase normalization, punctuation removal, and whitespace normalization.
-  2. **Baseline Model:** TF-IDF n-gram vectorizer (1-2 ngrams, sublinear term frequency) coupled with Multinomial / Logistic Regression.
-  3. **Deep Learning Model (Bi-LSTM):**
+  2. **Baseline Model:** TF-IDF n-gram vectorizer (1-2 ngrams, sublinear term frequency) coupled with Logistic Regression (Scikit-Learn).
+  3. **Deep Learning Model (Bi-LSTM — TensorFlow/Keras & PyTorch):**
      - Embedding Layer (vocab size ~500, embedding dimension = 64).
-     - Bidirectional LSTM layer (hidden dimension = 64 per direction, total output = 128 dimensions).
-     - Dropout regularization ($p=0.3$) to prevent overfitting.
-     - Fully connected linear classification head with Softmax output.
+     - Stacked Bidirectional LSTM layers (hidden dimension = 64 per direction, total output = 128 dimensions).
+     - Global Max Pooling, Batch Normalization, and Dropout regularization ($p=0.3$).
+     - Multi-head dense classification layers with Softmax outputs.
   4. Predicts both the target **Department** and **User Intent** along with confidence probabilities.
 
 ### 🔍 Component 4: Knowledge Base & Answer Retrieval (RAG)
@@ -108,8 +108,8 @@
 - **Database Table:** `knowledge_docs` in `data/officemate.db`
 - **Working Process:**
   1. Corporate policy documents (HR handbook, IT security guidelines, travel per diems, remote protocols) are chunked into semantic sentence passages.
-  2. Passages are indexed into an n-gram TF-IDF vector space with exact-phrase boosting.
-  3. Queries are transformed into vector representations and evaluated using **Cosine Similarity**:
+  2. Passages are encoded using **dense neural embeddings** (`SentenceTransformer("all-MiniLM-L6-v2")`) fused with an n-gram TF-IDF vector space and exact-phrase boosting.
+  3. Queries are embedded into vector representations and evaluated using **Cosine Similarity**:
      $$\text{Cosine Similarity}(q, d) = \frac{\mathbf{q} \cdot \mathbf{d}}{\|\mathbf{q}\| \|\mathbf{d}\|}$$
   4. Confidence thresholding ($\tau = 0.15$) ensures that only relevant excerpts are cited.
   5. **Cross-Department Fallback:** If department-filtered search does not meet the confidence threshold, the engine automatically broadens the search across all organizational documents.
@@ -155,13 +155,13 @@
 
 Evaluated on held-out test partitions ($N=51$ test samples, 3 classes: `HR`, `IT`, `ADMIN`):
 
-| Evaluation Metric | TF-IDF + Logistic Regression | Bidirectional LSTM (Deep Learning) | Relative Gain |
-| :--- | :---: | :---: | :---: |
-| **Overall Test Accuracy** | **90.20%** | **92.16%** | **+1.96%** |
-| **Macro F1-Score** | **89.47%** | **91.97%** | **+2.50%** |
-| **Macro Precision** | **92.06%** | **92.09%** | **+0.03%** |
-| **Macro Recall** | **88.25%** | **90.94%** | **+2.69%** |
-| **Ticket Routing Accuracy** | **90.20%** | **92.16%** | **+1.96%** |
+| Evaluation Metric | TF-IDF + Logistic Regression | Bi-LSTM (PyTorch) | Bi-LSTM (TensorFlow/Keras) | Keras vs TF-IDF Gain |
+| :--- | :---: | :---: | :---: | :---: |
+| **Overall Test Accuracy** | **90.20%** | **86.27%** | **98.04%** | **+7.84%** |
+| **Macro F1-Score** | **89.47%** | **85.56%** | **98.29%** | **+8.82%** |
+| **Macro Precision** | **92.06%** | **87.02%** | **98.33%** | **+6.27%** |
+| **Macro Recall** | **88.25%** | **87.81%** | **98.33%** | **+10.08%** |
+| **Ticket Routing Accuracy** | **90.20%** | **86.27%** | **98.04%** | **+7.84%** |
 
 *Confusion matrices, class breakdown charts, and saliency maps can be explored live in `Page 15: Model Evaluation`.*
 
@@ -229,8 +229,8 @@ Run the full pytest suite across all modules:
 ./.venv/bin/pytest tests/ -v
 ```
 
-**Results (20/20 Passing - 100%):**
-- `tests/test_nlp.py` — Text preprocessing, Bi-LSTM & TF-IDF inference, model evaluation
+**Results (21/21 Passing - 100%):**
+- `tests/test_nlp.py` — Text preprocessing, TF-IDF, PyTorch Bi-LSTM, TensorFlow/Keras Bi-LSTM inference & model evaluation
 - `tests/test_search.py` — Semantic RAG search, confidence thresholds, cross-department search
 - `tests/test_tickets.py` — Priority determination, auto-ticket generation, status transitions
 - `tests/test_meeting_rooms.py` — Room existence, booking collision prevention
